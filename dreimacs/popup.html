@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui, sans-serif; width: 300px; margin: 0; padding: 18px 16px 14px; background: #0f0f0f; color: #f1f1f1; text-align: center; }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  .side { width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity .25s, transform .25s; }
+  .side svg { width: 84px; height: 96px; }
+  .name { font-weight: 800; font-size: 15px; }
+  .side.off { opacity: .3; transform: scale(.88); }
+  .side.on { opacity: 1; transform: scale(1.05); }
+
+  /* Der Regler */
+  .switch { position: relative; width: 64px; height: 34px; cursor: pointer; flex: none; }
+  .switch input { display: none; }
+  .track { position: absolute; inset: 0; background: #333; border-radius: 34px; transition: background .25s; }
+  .knob { position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; background: #fff; border-radius: 50%;
+          transition: left .3s cubic-bezier(.5,1.6,.5,1), clip-path .3s, border-radius .3s; }
+  input:checked + .track { background: #ff0033; }
+  input:checked + .track .knob { left: 33px; clip-path: polygon(50% 4%, 0 96%, 100% 96%); border-radius: 0; }
+
+  .sub { color: #888; font-size: 11.5px; margin-top: 14px; line-height: 1.45; }
+  .warn { display: none; background: #3a1d00; color: #ffb366; animation: shake .35s; border-radius: 8px; padding: 8px 10px; font-size: 11px; margin-top: 12px; text-align: left; word-break: break-word; }
+  .warn button { display: block; margin: 8px auto 0; background: #ff0033; color: #fff; border: 0; border-radius: 999px; padding: 7px 16px; font: 700 12px system-ui, sans-serif; cursor: pointer; }
+  .warn button:hover { background: #ff3355; }
+  .warn { text-align: center; }
+  @keyframes shake { 0%,100%{transform:none} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="side" id="left">
+      <!-- normales Gesicht -->
+      <svg viewBox="0 0 84 96">
+        <path d="M14 44 a28 30 0 0 1 56 0" fill="none" stroke="#e8e8e8" stroke-width="5"/>
+        <rect x="6" y="38" width="13" height="24" rx="6" fill="#f2f2f2"/>
+        <rect x="65" y="38" width="13" height="24" rx="6" fill="#f2f2f2"/>
+        <ellipse cx="42" cy="52" rx="24" ry="30" fill="#f0c4a4"/>
+        <path d="M19 30 Q42 14 65 30 Q62 22 42 21 Q22 22 19 30Z" fill="#8a6440"/>
+        <path d="M18 56 Q20 84 42 84 Q64 84 66 56 Q60 68 42 68 Q24 68 18 56Z" fill="#a0603a"/>
+        <circle cx="33" cy="47" r="2.6" fill="#3a2a20"/><circle cx="51" cy="47" r="2.6" fill="#3a2a20"/>
+        <path d="M28 41 h9 M47 41 h9" stroke="#7a5535" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M42 49 v8" stroke="#d9a283" stroke-width="2" stroke-linecap="round"/>
+        <path d="M35 63 Q42 67 49 63" stroke="#7a3d2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="name">Trymacs</div>
+    </div>
+
+    <label class="switch" title="An/Aus">
+      <input type="checkbox" id="enabled">
+      <span class="track"><span class="knob"></span></span>
+    </label>
+
+    <div class="side" id="right">
+      <!-- Dreiecks-Gesicht -->
+      <svg viewBox="0 0 84 96">
+        <defs><clipPath id="t"><polygon points="42,4 4,92 80,92"/></clipPath></defs>
+        <polygon points="42,4 4,92 80,92" fill="#f0c4a4"/>
+        <g clip-path="url(#t)">
+          <path d="M0 64 Q20 76 42 76 Q64 76 84 64 V96 H0Z" fill="#a0603a"/>
+          <circle cx="36" cy="48" r="2.6" fill="#3a2a20"/><circle cx="48" cy="48" r="2.6" fill="#3a2a20"/>
+          <path d="M42 30 L39 60 L45 60Z" fill="#e0ab8c"/>
+          <path d="M32 68 Q42 72 52 68" stroke="#7a3d2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="name">Dreimacs ▲</div>
+    </div>
+  </div>
+
+  <div class="sub">Wird automatisch bei Trymacs-Videos aktiv.</div>
+  <div class="warn" id="warn"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
