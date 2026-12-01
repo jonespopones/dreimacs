@@ -49,6 +49,17 @@ Der komplette Code liegt hier im Repository – schau gern selbst rein.
 
 ---
 
+## Leistung
+
+- **Kein Trymacs-Video offen:** Dreimacs schaut nur einmal pro Sekunde auf Titel und Kanal – das merkst du nicht. Keine Gesichtserkennung, keine Grafikkarte. In Tabs im Hintergrund passiert gar nichts.
+- **Trymacs-Video läuft:** Die Gesichtserkennung schaut ca. 10× pro Sekunde auf einen kleinen Ausschnitt um sein Gesicht. Auf aktuellen Rechnern ist das kaum spürbar, auf sehr alten Laptops kann der Lüfter etwas mehr arbeiten.
+- **Video pausiert:** Die Erkennung stoppt, das Dreieck wird höchstens einmal pro Sekunde neu gezeichnet.
+- **Nach dem Video:** Die Gesichtserkennung wird nach 30 Sekunden komplett aus dem Speicher entfernt.
+
+Wenn's dich stört: Im Popup auf **Trymacs** schalten – dann ist Dreimacs komplett aus.
+
+---
+
 ## Probleme?
 
 | Problem | Lösung |
